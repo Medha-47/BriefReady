@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Manrope, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", Manrope, system-ui, sans-serif;
+  --color-obsidian: #0B0F17;
+  --color-surface: #111827;
+  --color-confirmed: #10B981;
+  --color-unclear: #F59E0B;
+  --color-missing: #EF4444;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #0B0F17;
+    color: #F3F4F6;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: rgba(16, 185, 129, 0.25);
+    color: #ECFDF5;
+  }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+.br-ring, .br-dot { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; }
+.br-ring span, .br-dot span { position: absolute; translate: -50% -50%; border-radius: 99px; transition: width .2s, height .2s, background-color .2s, border-radius .2s; }
+.br-dot span { width: 7px; height: 7px; background: #6EE7B7; box-shadow: 0 0 10px #10B981; }
+.br-ring span { width: 32px; height: 32px; border: 1.5px solid rgba(110,231,183,.7); }
+.br-ring[data-mode="link"] span { width: 48px; height: 48px; border-style: dashed; background: rgba(16,185,129,.14); animation: br-spin 3s linear infinite; }
+.br-dot[data-mode="link"] span { width: 10px; height: 10px; background: #fff; }
+.br-dot[data-mode="text"] span { width: 2px; height: 22px; border-radius: 1px; animation: br-blink 1s steps(2) infinite; }
+.br-ring[data-mode="text"] span { width: 0; height: 0; border: 0; }
+.br-ring[data-mode="off"] span { border-color: #EF4444; }
+.br-dot[data-mode="off"] span { background: #EF4444; }
+@keyframes br-spin { to { rotate: 360deg; } }
+@keyframes br-blink { 50% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .br-ring span, .br-dot span { animation: none !important; } }
+html.br-cursor-on, html.br-cursor-on * { cursor: none !important; }
+
+.br-glass { border: 1px solid rgba(52,211,153,.28); background: linear-gradient(160deg, rgba(23,37,42,.95), rgba(11,17,26,.95)); box-shadow: 0 0 40px rgba(16,185,129,.14), inset 0 1px 0 rgba(255,255,255,.08); }
