@@ -39,7 +39,7 @@ import { Cursor } from "./components/Cursor";
 import { Logo } from "./components/Logo";
 import { DEMO_PRESETS, type DemoPreset } from "./data/demoPresets";
 
-const API_URL = "http://127.0.0.1:8000/api/analyze";
+const API_URL = `${(import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replace(/\/+$/, "")}/api/analyze`;
 
 const SAMPLE_MESSAGE =
   "Hi, we need a modern website built quickly before the annual conference. Contact me at client@acme.com or +91 98765 43210.";
